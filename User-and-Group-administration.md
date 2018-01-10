@@ -42,9 +42,9 @@ The process for creating a programmatic user is very much like creating a user w
 4) There are 3 options for setting the permissions for the user. In this tutorial we will add our user to one of the groups we created earlier. Tick the box in front of the group "Admins" to select it. Last click the "Next:  Review" button in the lower right corner. 
 5) On the review page check the username name and permissions is as shown below and click "Create user" if it matches. 
 
-[[https://github.com/LeapBeyond/terraform-tutorials/blob/tutorial/wiki/images/IAM_users_admin_cli.png|alt=IAM_users_admin_cli]]
+[[https://github.com/LeapBeyond/terraform-tutorials/blob/tutorial/wiki/images/IAM_user_admin_cli.png|alt=IAM_users_admin_cli]]
 
 6. Make sure you take note of the username, access key id and most importantly copy your secret key to a secure location this is the first and last time you will be able to see this code. If you loose it you need to create a new access key. 
 
-[[https://github.com/LeapBeyond/terraform-tutorials/blob/tutorial/wiki/images/IAM_users_admin_cli.png|alt=IAM_users_admin_cli]]
+[[https://github.com/LeapBeyond/terraform-tutorials/blob/tutorial/wiki/images/IAM_user_admin_cli.png|alt=IAM_users_admin_cli]]
 
