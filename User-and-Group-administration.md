@@ -48,3 +48,5 @@ The process for creating a programmatic user is very much like creating a user w
 
 [[https://github.com/LeapBeyond/terraform-tutorials/blob/tutorial/wiki/images/IAM_user_admin_cli.png|alt=IAM_users_admin_cli]]
 
+# Using Terraform to setup users and groups #
+Create initial admin_cli user manually, the reset will be setup by terraform.
