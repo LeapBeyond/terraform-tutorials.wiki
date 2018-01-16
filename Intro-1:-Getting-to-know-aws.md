@@ -1,3 +1,17 @@
+## Why do we use AWS?
+
+AWS is one of many cloud providers, for this tutorial it helps to understand a bit more of what TErraform will be helping us with, and for that AWS is the most appropriate learning space at the moment.
+
+In general AWS gives you more handles on the guts of a thing and a closer feel to interacting with physical machines, even if they are virtualized and on the cloud.
+
+## Why do you need to know about it?
+
+If you're going to be working with us, and or with terraform, you cannot possibly understand what you are doing unless you know the basics of cloud computing and something like amazon. Furthermore it is very dangerous for your to attempt anything with Terraform without understanding what the heck it is you are doing, it's a very powerful tool, and you need to wield it carefully, wisely, and with your eyes open. Especially for good security!
+
+## Skip over this if:
+
+* you are already a power-user of the aws console, creating, and destroying your own infrastructure 'by hand' with a single click
+
 ## Cloud in general
 ![There is no cloud](https://i.pinimg.com/originals/10/61/89/10618969eab0a787801524d3f0803a3a.png)
 
