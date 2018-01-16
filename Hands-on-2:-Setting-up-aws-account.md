@@ -1,0 +1,1 @@
+Hands-on 2: Setting up aws account
