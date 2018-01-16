@@ -19,7 +19,7 @@ You are an IaC specialist with a deep knowledge of Terraform (then why are you h
 
 **PLAY AT 1.25 SPEED!**
 
-[![IaC](https://img.youtube.com/vi/jlEe70W9WoA/4.jpg)](https://www.youtube.com/watch?v=jlEe70W9WoA)
+[![IaC](https://img.youtube.com/vi/jlEe70W9WoA/3.jpg)](https://www.youtube.com/watch?v=jlEe70W9WoA)
 
 ## The headlines
 
