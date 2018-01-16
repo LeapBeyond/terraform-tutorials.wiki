@@ -39,4 +39,8 @@ Terraform is not a configuration management tool.
 * Tests can be run automated and on the command line
 * We keep the output state files together in a centralized place meaning a team can interact coherently with the same cluster
 
+## Video introduction
+
+[![iam](https://img.youtube.com/vi/e2oIA2KGpTw/0.jpg)](https://www.youtube.com/watch?v=e2oIA2KGpTw)
+
 # NEXT: [Installing local environment](https://github.com/LeapBeyond/terraform-tutorials/wiki/Hands-on-1:-Installing-local-environment)
