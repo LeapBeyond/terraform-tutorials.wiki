@@ -1,9 +1,11 @@
+Home
+
 1. **The introduction**
   * Getting to know AWS
   * Getting to know IaC
   * Getting the basics of Terraform
 2. **Getting hands-on**
-  * Installing a local play environment
+  * Installing local environment
   * Setting up an aws account
   * Terraform syntax
 3. **Lesson 1:** sg, instance, role
