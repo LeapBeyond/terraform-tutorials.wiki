@@ -29,4 +29,4 @@ i.e. if you know nothing about distributed computing, do not and do not intend t
 Look at the "Sidebar" on the right! --->
 (No, your other right)
 
-Or start with the first page: 
+Or start with the first page: [Getting to know AWS](../Intro-1:-Getting-to-know-aws)
