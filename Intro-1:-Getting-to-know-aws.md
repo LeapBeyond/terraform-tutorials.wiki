@@ -44,7 +44,7 @@ For more see:
 
 For a full intro, see: https://aws.amazon.com/products/. We will mostly be accessing aws through the web 'console' which presents services and products as shown on the right.
 
-![Service_Categories](https://github.com/LeapBeyond/terraform-tutorials/raw/tutorial/wiki/images/aws_services.png)
+![Service_Categories](https://github.com/LeapBeyond/terraform-tutorials/raw/tutorial/wiki/images/Aws_Service_Explorer.png)
 
 We will mostly be using:
 
