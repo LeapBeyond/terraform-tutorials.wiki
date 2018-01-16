@@ -30,6 +30,6 @@ For more see:
 
 see: https://aws.amazon.com/products/
 
-![Service_Categories](../../terraform-tutorials/wiki/images/aws_services.png)
+![Service_Categories](https://github.com/LeapBeyond/terraform-tutorials/raw/tutorial/wiki/images/aws_services.png)
 
 # NEXT: [Getting to know IaC](https://github.com/LeapBeyond/terraform-tutorials/wiki/Intro-2:-Getting-to-know-IaC)
