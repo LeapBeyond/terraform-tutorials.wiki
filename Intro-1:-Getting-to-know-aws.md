@@ -43,16 +43,16 @@ We will mostly be using:
 ## What does EC2 look like?
 
 Watch this video to get an idea about EC2:
-<iframe width="560" height="315" src="https://www.youtube.com/embed/OLfmqcYnhUM" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+[![ec2](https://img.youtube.com/vi/OLfmqcYnhUM/0.jpg)](https://www.youtube.com/OLfmqcYnhUM)
 
 ## What does s3 look like?
 
 Watch this video to get an idea about S3:
-<iframe width="560" height="315" src="https://www.youtube.com/embed/U7e97oK_Elg" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+[![s3](https://img.youtube.com/vi/U7e97oK_Elg/0.jpg)](https://www.youtube.com/U7e97oK_Elg)
 
 ## What does IAM look like?
 
 Watch this video to get an idea about IAM:
-<iframe width="560" height="315" src="https://www.youtube.com/embed/ySl1gdH_7bY" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+[![iam](https://img.youtube.com/vi/ySl1gdH_7bY/0.jpg)](https://www.youtube.com/ySl1gdH_7bY)
 
 # NEXT: [Getting to know IaC](https://github.com/LeapBeyond/terraform-tutorials/wiki/Intro-2:-Getting-to-know-IaC)
