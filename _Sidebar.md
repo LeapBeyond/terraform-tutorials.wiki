@@ -5,7 +5,7 @@
 2. **Getting hands-on**
   * Installing a local play environment
   * Setting up an aws account
-  * Understanding Terraform syntax
+  * Terraform syntax
 3. **Lesson 1:** sg, instance, role
   * Outside Terraform
   * Inside Terraform
