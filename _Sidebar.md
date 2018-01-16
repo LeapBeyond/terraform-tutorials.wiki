@@ -4,8 +4,8 @@
 
 1. **Introduction**
   * [Getting to know AWS](../Intro-1:-Getting-to-know-aws)
-  * [Getting to know IaC](Intro-2:-Getting-to-know-IaC)
-  * [Getting the basics of Terraform](Intro-3:-Terraform-Basics)
+  * [Getting to know IaC](../Intro-2:-Getting-to-know-IaC)
+  * [Getting the basics of Terraform](../Intro-3:-Terraform-Basics)
 2. **Getting hands-on**
   * [Installing local environment](../Hands-on-1:-Installing-local-environment)
   * [Setting up an aws account](../Hands-on-2:-Setting-up-aws-account)
