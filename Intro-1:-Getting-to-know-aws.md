@@ -42,17 +42,17 @@ For more see:
 
 ## Products on AWS
 
-For a full intro, see: https://aws.amazon.com/products/. We will mostly be accessing aws through the web 'console' which presents services and products as shown on the right.
+For a full intro, see: https://aws.amazon.com/products/. We will mostly be accessing aws through the web 'console' which presents services and products as shown below.
 
 ![Service_Categories](https://github.com/LeapBeyond/terraform-tutorials/raw/tutorial/wiki/images/Aws_Service_Explorer.png)
 
-We will mostly be using:
+We will mostly be using three of the services highlighted above:
 
 | Service | Link | Description | Pricing | 
 |---|---|---|---|
-| EC2 | [ec2](https://aws.amazon.com/ec2/) | IaaS, create and instantiate specific instances of machines, place them into networks and control their internet access and network firewall | Priced by CPU/RAM/Disk and time used. [ec2](https://aws.amazon.com/ec2/pricing/) |
-| S3 | [s3](https://aws.amazon.com/s3/) | PaaS, Distributed storage managed and backed up by AWS, files placed here can in principal be given a URL for world-wide access or a set of ACLs for access by only specific people | Priced by total stored and bandwidth used. [s3](https://aws.amazon.com/s3/pricing/) |
-| IAM | [iam](https://aws.amazon.com/iam/) | Admin, create users, groups, policies and roles for people or automated systems interfacing with what you are doing on AWS | Free, part of the standard AWS offering. |
+| EC2 | [aws/ec2](https://aws.amazon.com/ec2/) | IaaS, create and instantiate specific instances of machines, place them into networks and control their internet access and network firewall | Priced by CPU/RAM/Disk and time used. [prices](https://aws.amazon.com/ec2/pricing/) |
+| S3 | [aws/s3](https://aws.amazon.com/s3/) | PaaS, Distributed storage managed and backed up by AWS, files placed here can in principal be given a URL for world-wide access or a set of ACLs for access by only specific people | Priced by total stored and bandwidth used. [prices](https://aws.amazon.com/s3/pricing/) |
+| IAM | [aws/iam](https://aws.amazon.com/iam/) | Admin, create users, groups, policies and roles for people or automated systems interfacing with what you are doing on AWS | Free, part of the standard AWS offering. |
 
 ## What does EC2 look like?
 
