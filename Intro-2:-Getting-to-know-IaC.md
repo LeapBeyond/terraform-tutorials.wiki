@@ -15,6 +15,8 @@ IaC underpins the reason for choosing Terraform as a tool. If you don't know abo
 
 You are an IaC specialist with a deep knowledge of Terraform (then why are you here?)
 
+![IaC](https://image.slidesharecdn.com/managingyourinfrastructureascode-160920205420/95/managing-your-infrastructure-as-code-12-638.jpg)
+
 ## Video Introduction
 
 **PLAY AT 1.25 SPEED!**
