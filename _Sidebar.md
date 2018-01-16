@@ -1,6 +1,6 @@
-Home
+[Home](../wiki)
 
-1. [**Introduction**](../Home)
+1. **Introduction**
   * Getting to know AWS
   * Getting to know IaC
   * Getting the basics of Terraform
