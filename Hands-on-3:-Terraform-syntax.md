@@ -49,5 +49,6 @@ Once you have a .tf file which passes these checks, fantastic.
 
 - More reading up on the syntax: https://www.terraform.io/docs/configuration/resources.html
 - Everything possible in aws: https://www.terraform.io/docs/providers/aws/index.html
+- more on looping and some similar tutorials: https://blog.gruntwork.io/terraform-tips-tricks-loops-if-statements-and-gotchas-f739bbae55f9 
 
 # NEXT: **Lesson 1:** [sg, instance, role](https://github.com/LeapBeyond/terraform-tutorials/wiki/Lesson-1:-Security-Group,-Instance-and-Role)
