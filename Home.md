@@ -1,5 +1,9 @@
 # Welcome to the terraform-tutorials wiki!
 
+![Terraform](https://s3.amazonaws.com/hashicorp-marketing-web-assets/brand/Terraform_VerticalLogo_FullColor.B1rgyCrag.svg)
+
+![XKCD: Randall Munroe](https://imgs.xkcd.com/comics/manuals.png)
+
 ## Who is it for?
 
 If you know a little about computers, linux command line operation, programming, and cloud computing, then that's a good place to start. If you're intending to work with Terraform to automate cluster deployments, then this is intended for you, or if you need to understand or review someone else's code which uses Terraform this should give you a reasonable intro.
