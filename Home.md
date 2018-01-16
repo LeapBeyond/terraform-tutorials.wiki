@@ -1,6 +1,6 @@
 # Welcome to the terraform-tutorials wiki!
 
-![Terraform](https://s3.amazonaws.com/hashicorp-marketing-web-assets/brand/Terraform_VerticalLogo_FullColor.B1rgyCrag.svg)
+![Terraform](https://www.datocms-assets.com/2885/1506457071-blog-terraform-list.svg)
 
 ![XKCD: Randall Munroe](https://imgs.xkcd.com/comics/manuals.png)
 
