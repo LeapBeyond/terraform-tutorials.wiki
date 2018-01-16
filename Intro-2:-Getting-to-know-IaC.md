@@ -15,6 +15,17 @@ IaC underpins the reason for choosing Terraform as a tool. If you don't know abo
 
 You are an IaC specialist with a deep knowledge of Terraform (then why are you here?)
 
+## Video Introduction
 
+**PLAY AT 1.25 SPEED!**
+[![IaC](https://img.youtube.com/vi/jlEe70W9WoA/0.jpg)](https://www.youtube.com/watch?v=jlEe70W9WoA)
+
+## The headlines
+
+* Store desired state of a system in a human-and-computer-readable text file
+* keep desired state definition in version control
+* create and destroy machines and all infrastructure automatically, scripted, at will with little to no consequences
+* reduce human error
+* monitor and compare current state with desired state continuously
 
 # NEXT: [Getting the basics of Terraform](https://github.com/LeapBeyond/terraform-tutorials/wiki/Intro-3:-Terraform-Basics)
