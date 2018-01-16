@@ -34,10 +34,25 @@ For a full intro, see: https://aws.amazon.com/products/. We will mostly be acces
 
 We will mostly be using:
 
-| Service | Link | Description |
-|---|---|---|
-| EC2 | Link | Description |
-| S3 | Link | Description |
-| IAM | Link | Description |
+| Service | Link | Description | Pricing | 
+|---|---|---|---|
+| EC2 | https://aws.amazon.com/ec2/ | IaaS, create and instantiate specific instances of machines, place them into networks and control their internet access and network firewall | Priced by CPU/RAM/Disk and time used. https://aws.amazon.com/ec2/pricing/ |
+| S3 | https://aws.amazon.com/s3/ | PaaS, Distributed storage managed and backed up by AWS, files placed here can in principal be given a URL for world-wide access or a set of ACLs for access by only specific people | Priced by total stored and bandwidth used. https://aws.amazon.com/s3/pricing/ |
+| IAM | https://aws.amazon.com/iam/ | Admin, create users, groups, policies and roles for people or automated systems interfacing with what you are doing on AWS | Free, part of the standard AWS offering. |
+
+## What does EC2 look like?
+
+Watch this video to get an idea about EC2:
+<iframe width="560" height="315" src="https://www.youtube.com/embed/OLfmqcYnhUM" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+
+## What does s3 look like?
+
+Watch this video to get an idea about S3:
+<iframe width="560" height="315" src="https://www.youtube.com/embed/U7e97oK_Elg" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+
+## What does IAM look like?
+
+Watch this video to get an idea about IAM:
+<iframe width="560" height="315" src="https://www.youtube.com/embed/ySl1gdH_7bY" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
 
 # NEXT: [Getting to know IaC](https://github.com/LeapBeyond/terraform-tutorials/wiki/Intro-2:-Getting-to-know-IaC)
