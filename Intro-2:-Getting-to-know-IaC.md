@@ -1,3 +1,5 @@
+![IaC](https://imgflip.com/i/22rwn0)
+
 ## Why do we use IaC?
 
 * **Security**: having machines that we can create and destry with their full configuration in a matter of seconds means we can destroy them at the first sign of trouble, and also kill them completely whenever not being used. This is a new paradigm of IT security.
