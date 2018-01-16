@@ -1,1 +1,3 @@
-Intro 1: Getting to know aws
+
+
+# NEXT: [Getting to know IaC](https://github.com/LeapBeyond/terraform-tutorials/wiki/Intro-2:-Getting-to-know-IaC)
