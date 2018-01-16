@@ -1,4 +1,4 @@
-![IaC](https://imgflip.com/i/22rwn0)
+![IaC](https://github.com/LeapBeyond/terraform-tutorials/raw/tutorial/wiki/images/22rwn0.jpg)
 
 ## Why do we use IaC?
 
