@@ -36,9 +36,9 @@ We will mostly be using:
 
 | Service | Link | Description | Pricing | 
 |---|---|---|---|
-| EC2 | https://aws.amazon.com/ec2/ | IaaS, create and instantiate specific instances of machines, place them into networks and control their internet access and network firewall | Priced by CPU/RAM/Disk and time used. https://aws.amazon.com/ec2/pricing/ |
-| S3 | https://aws.amazon.com/s3/ | PaaS, Distributed storage managed and backed up by AWS, files placed here can in principal be given a URL for world-wide access or a set of ACLs for access by only specific people | Priced by total stored and bandwidth used. https://aws.amazon.com/s3/pricing/ |
-| IAM | https://aws.amazon.com/iam/ | Admin, create users, groups, policies and roles for people or automated systems interfacing with what you are doing on AWS | Free, part of the standard AWS offering. |
+| EC2 | [ec2](https://aws.amazon.com/ec2/) | IaaS, create and instantiate specific instances of machines, place them into networks and control their internet access and network firewall | Priced by CPU/RAM/Disk and time used. [ec2](https://aws.amazon.com/ec2/pricing/) |
+| S3 | [s3](https://aws.amazon.com/s3/) | PaaS, Distributed storage managed and backed up by AWS, files placed here can in principal be given a URL for world-wide access or a set of ACLs for access by only specific people | Priced by total stored and bandwidth used. [s3](https://aws.amazon.com/s3/pricing/) |
+| IAM | [iam](https://aws.amazon.com/iam/) | Admin, create users, groups, policies and roles for people or automated systems interfacing with what you are doing on AWS | Free, part of the standard AWS offering. |
 
 ## What does EC2 look like?
 
