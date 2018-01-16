@@ -6,7 +6,7 @@
   * Installing a local play environment
   * Setting up an aws account for this tutorial
   * Understanding the Terraform syntax and interpreter
-3. **Lesson 1:** a security group, an instance and a role
+3. **Lesson 1:** sg, instance, role
   * Outside Terraform
   * Inside Terraform
 4. **Lesson 2:** an S3 bucket, ACL
