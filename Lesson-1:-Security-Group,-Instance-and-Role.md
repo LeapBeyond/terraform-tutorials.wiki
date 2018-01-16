@@ -1,3 +1,8 @@
+## Why do we use Security groups, instances, and roles?
+
+## Why do you need to know about it?
+
+## Skip over if:
 
 # Lesson 1: Outside Terraform
 
