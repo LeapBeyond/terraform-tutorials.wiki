@@ -1,1 +1,2 @@
-Hands-on 2: Setting up aws account
+
+# NEXT: [Terraform syntax](https://github.com/LeapBeyond/terraform-tutorials/wiki/Hands-on-3:-Terraform-syntax)
