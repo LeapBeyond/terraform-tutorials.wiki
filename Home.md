@@ -24,6 +24,10 @@ i.e. if you know nothing about distributed computing, do not and do not intend t
 * Access to an aws account, this tutorial does not come with it's own cloud environment (permission from whoever owns the account to do this, and also certain admin rights, or access to a friendly neighborhood admin)
 * A machine to work on (e.g. a laptop) where you have admin rights and/or a docker installation
 
+## Construction of this tutorial
+
+We gather together many different pieces of tutorial from elsewhere where full attribution goes to their original authors by linking directly to the sources, i.e. youtube videos, or pages from other places.
+
 # Tutorial steps:
 
 Look at the "Sidebar" on the right! --->
