@@ -1,23 +1,53 @@
 ## Why do we use Terraform files?
 
+* Terraform describes the desired state of resources in Terraform files, 
+* Keeping them in version control unlocks the real power of IaC
+
 ## Why do you need to know about this?
 
+* To understand how to create resources using terraform
+* To understand code written by other people
+* To unlock one level of understanding in order to be able to get a grasp on more complex terraform topics
+
 ## Skip over if:
+
+* You have already got a good grasp of Terraform syntax
+* You already have been writing your own Terraform files for some time
 
 ## Simplest terraform file example
 
 -name, tags, etc.
 
+This terraform file describes a desired resource/infrastructure state as being comprised of X resources, one Y, and one Z type.
+
 ## Variables, references, modules
 
 ## How to create multiple copies of a thing
 
+Loops are not currently a supported feature of Terraform. Terraform is declarative "I want this in the end" rather than imperative "do things this way to get somewhere". Although it is possible to write wrappers which will create Terraform scripts, there are other ways to create multiples of things.
+
+Many resource types have the "count" attribute, which usually tells Terraform how many of a certain thing are desired.
+
 ## Complex terraform file example
+
+This next and more complex Terraform example includes everything that we have talked about above.
+* it imports a different module to get some parameters
+* it creates resources that exhibit a dependency
+* it creates multiple resources dereferencing certain variables
 
 ## Write your own file and validate
 
+Now try writing your own file locally where you have a terraform installation, in-keeping with the Terraform syntax. Try and make something that uses some of the above examples including : one resource and one variable.
+
+To check if your file can be understood by Terraform without checking against any of the prerequisites, planning anything or changing anything, then we can run terraform validate:
+
+ * `terraform validate path/to/myscript.tf`
+
+Once you have a .tf file which passes these checks, fantastic.
+
 ## Complete syntax guide and possible resource types
 
-- link to official docs
+- More reading up on the syntax: https://www.terraform.io/docs/configuration/resources.html
+- Everything possible in aws: https://www.terraform.io/docs/providers/aws/index.html
 
 # NEXT: **Lesson 1:** [sg, instance, role](https://github.com/LeapBeyond/terraform-tutorials/wiki/Lesson-1:-Security-Group,-Instance-and-Role)
