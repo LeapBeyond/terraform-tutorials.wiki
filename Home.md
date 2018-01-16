@@ -26,17 +26,7 @@ i.e. if you know nothing about distributed computing, do not and do not intend t
 
 # Tutorial steps:
 
-1. **The introduction**
-  * Getting to know AWS
-  * Getting to know IaC
-  * Getting the basics of Terraform
-2. **Getting hands-on**
-  * Installing a local play environment
-  * Setting up an aws account for this tutorial
-  * Understanding the Terraform syntax and interpreter
-3. **Lesson 1:** a security group, an instance and a role
-  * Outside Terraform
-  * Inside Terraform
-4. **Lesson 2:** an S3 bucket and an ACL
-  * Outside Terraform
-  * Inside Terraform
+Look at the "Sidebar" on the right! --->
+(No, your other right)
+
+Or start with the first page: 
