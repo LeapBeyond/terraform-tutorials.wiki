@@ -1,0 +1,1 @@
+Hands-on 3: Terraform syntax
