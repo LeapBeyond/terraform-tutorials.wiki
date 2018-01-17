@@ -170,8 +170,8 @@ This next and more complex Terraform example includes everything that we have ta
 * it imports a different module to get some parameters
 * it creates resources that exhibit a dependency
 * it creates multiple resources dereferencing certain variables
-
-```
+* it reads an existing resource from AWS and exposes it's properties 
+```hcl
 provider "aws" {
   region = "us-west-2"
 }
