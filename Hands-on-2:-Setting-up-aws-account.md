@@ -56,7 +56,7 @@ See the video tutorial from Amazon themselves to understand and walk you through
 
 A permission, can live assigned to a user via a policy, assigned to a group via a policy, inherited by virtue of being on an instance that already has a role, inherited through using a service which has that role, or assumed by a user through assuming a role (if they are allowed to do that by an "AssumeRole" and "PassRole" permission...).
 
- 
+![The Flow of Permissions](https://github.com/LeapBeyond/terraform-tutorials/raw/tutorial/wiki/images/AWS_Permissions.png)
 
 Yeah, it's pretty messy!
 
