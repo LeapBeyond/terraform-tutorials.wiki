@@ -8,7 +8,7 @@ To follow this tutorial you need access to an aws account with a user ID and a "
 
 ## Skip over if:
 
-You are already able to deploy instances into an aws account somewhere and that account has at least one security group, one VPC, and your administrator has granted you the ability to interface with the AWS api.
+You are already able to deploy instances into an aws account somewhere and that account has at least one security group, one VPC, and your administrator has granted you the ability to interface with the AWS api, and you therefore know your unique user ID and your secret key.
 
 # What are we going to do:
 
