@@ -16,6 +16,8 @@
 
 ## Simplest terraform file example
 
+Let's look at the most simple file we can imagine that has one resource at aws.
+
 ```hcl
 # Express the desire for an instance of the latest Ubuntu 14.04 on an
 # t2.micro node with an AWS Tag naming it "HelloWorld"
@@ -31,7 +33,11 @@ resource "aws_instance" "web" {
     Name = "HelloWorld"
   }
 }
+```
 
+It defines a provider, where this will be or is, and then a resource with some properties that we want. So we can eliminate all the specific things and instead read this piece-by-piece generically like this:
+
+```hcl
 # Express the desire for a resource of something
 # on some random provider
 provider "someprovidername" {
