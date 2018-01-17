@@ -16,6 +16,11 @@
 
 ## Simplest terraform file example
 
+| Specific | Generic |
+|---|---|
+| ```tytudtasdy
+asasasas```  |   |
+
 -name, tags, etc.
 
 This terraform file describes a desired resource/infrastructure state as being comprised of X resources, one Y, and one Z type.
