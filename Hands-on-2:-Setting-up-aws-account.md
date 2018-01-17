@@ -22,6 +22,46 @@ See the video tutorial from Amazon themselves to understand and walk you through
 
 [![account](https://img.youtube.com/vi/WviHsoz8yHk/0.jpg)](https://www.youtube.com/watch?v=WviHsoz8yHk)
 
+# What is a ...
+
+## What is a user?
+
+- A human or robot with ability to do things on aws, represented by a unique user ID and some sort of authentication
+
+## What is an instance?
+
+- A virtual machine running on aws
+
+## What is a group policy?
+
+- a set of permissions which are added to a user based upon the groups they are in
+
+## What is a policy:
+
+- a list of permissions
+
+## What is a Role?
+
+- allows a policy (set of permissions) to be added dynamically to a user or an instance or a service, 
+- i.e. a robot or a human, who already have some permissions, can maybe also assume a role, which will temporarily grant them other permissions
+- concretely: a role can be attached to instances or services to grant these robots permissions to specific atomic small things that they need 'today' or what they need 'right now' for a given task 
+- usually people use roles to fine-tune-control atomic access between certain services they are running or do a kind of HBAC (host-based-access-control)
+
+## Why is it so complicated?
+
+- Because there are so many different aws services and so many different commands someone or something can call
+- Because permissions need to be added differently for humans versus robots
+- Because aws wants to support matrix-based authentication as well as host-based-access-control for both humans and robots
+
+A permission, can live assigned to a user via a policy, assigned to a group via a policy, inherited by virtue of being on an instance that already has a role, inherited through a service which has that role, or assumed by a user through assuming a role (if they are allowed to do that by an "AssumeRole" and "PassRole" permission...).
+
+Yeah, it's pretty messy!
+
+## What is the difference between console and CLI/API access? 
+
+- The web console is an online interface accessed through your browser to talk to aws and see things in a human-readable way.
+- The CLI/API access allows scripts, such as terraform, to talk directly to the underlying APIs and do a lot more complex stuff, a lot faster usually, so is potentially a bit more dangerous if compromised.
+
 # Creating a user, able to deploy to aws programmatically through their APIs
 
 ## Create 1 new group and attach group policies
