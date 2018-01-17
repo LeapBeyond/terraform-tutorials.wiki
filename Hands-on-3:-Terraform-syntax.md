@@ -111,7 +111,7 @@ Assume we have the following directory structure:
 
 the contents of `my_module/main.tf` is the following:
 
-```
+```hcl
 resource "aws_iam_role" "test_role" {
   name = "test_role"
 
@@ -200,7 +200,7 @@ module "my_module" {
 resource "aws_instance" "web" {
   ami           = "${data.aws_ami.ubuntu.id}"
   instance_type = "${var.my_instance_type}"
-
+  instance_profile          =  ${"my_module.test_role_instance_profile.name"}
   tags {
     Name = "HelloWorld"
   }
