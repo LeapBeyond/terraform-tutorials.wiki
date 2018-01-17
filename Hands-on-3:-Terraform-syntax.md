@@ -16,7 +16,8 @@
 
 ## Simplest terraform file example
 
-```# Express the desire for an instance of the latest Ubuntu 14.04 on an
+```sh
+# Express the desire for an instance of the latest Ubuntu 14.04 on an
 # t2.micro node with an AWS Tag naming it "HelloWorld"
 provider "aws" {
   region = "us-west-2"
