@@ -62,7 +62,7 @@ The variable values can be assigned by passing them to the CLI commands or by cr
 
 Extracting the AMI as a paramter is probably a good idea so lets do that:
 
-```
+```hcl
 variable "myami" {
   type = "string"
   default = "ami-332422"
@@ -71,17 +71,21 @@ variable "myami" {
 
 Variables have similar structure to resources: 
 
-```
+```hcl
 variable "variable_name" {
   type = "variable_type"
-# Optional default:
-  default = "variable_default_value"
+  default = "variable_default_value" # optional
 }
 ```
+variable types are: 
+ * string
+ * map 
+ * list
+ * boolean
 
 we can use interpolation in order to reference our variable in our code: 
 
-```
+```hcl
 resource "aws_instance" "web" {
   ami           = "${var.ami}"
   instance_type = "t2.micro"
@@ -104,6 +108,8 @@ Assume we have the following directory structure:
 │   └── my_module
 │       └── main.tf
 ```
+
+we can import a module using the following syntax:
 
 
 
