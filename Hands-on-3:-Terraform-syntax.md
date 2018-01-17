@@ -16,7 +16,9 @@
 
 ## Simplest terraform file example
 
-Let's look at the most simple file we can imagine that has one resource at aws.
+A terraform file is an expression of desire. What do you want your infrastructure to look like?
+
+Let's look at the most simple file we can imagine that has one resource at aws. This could be very well like what you might see someone do, but a lot simpler than most real world examples.
 
 ```hcl
 # Express the desire for an instance of the latest Ubuntu 14.04 on an
@@ -35,7 +37,7 @@ resource "aws_instance" "web" {
 }
 ```
 
-It defines a provider, where this will be or is, and then a resource with some properties that we want. So we can eliminate all the specific things and instead read this piece-by-piece generically like this:
+It defines a provider, where this will be or is, and then a resource with some properties that we want. If it was saved in a file, we could put it into version control, we could run terraform on it to try and make some infrastructure conforming with what we ask. We can also take a look at the pure syntax, by eliminating all the aws-specific things and instead read this piece-by-piece generically like this:
 
 ```hcl
 # Express the desire for a resource of something
@@ -45,7 +47,6 @@ provider "someprovidername" {
 }
 
 resource "resource_type" "resource_name" {
-  ami           = "ami-332422"
   property = "value"
 
   property_map {
@@ -54,11 +55,9 @@ resource "resource_type" "resource_name" {
 }
 ```
 
--name, tags, etc.
-
-This terraform file describes a desired resource/infrastructure state as being comprised of X resources, one Y, and one Z type.
-
 ## Variables, references, modules
+
+
 
 ## How to create multiple copies of a thing
 
