@@ -82,30 +82,29 @@ If you already have root administrator access, and if you're using a simple sand
 * "AmazonEC2FullAccess"
 * "IAMUserChangePassword" policy
 5) Now, our new group will also need to be able to create Roles, that is quite different, either we need a user with the "AdministratorAccess" policy, or we need to create a custom grouping of some of the policies. We can do that with Terraform itself acutally, but let's do it with the console first. Create a new group policy, with some abilities to connect parts of your infrastructure together with roles : 
-*               "iam:CreateRole"
-*               "iam:PutRolePolicy"
-*               "iam:CreateInstanceProfile"
-*               "iam:CreateInstanceProfile"
-*               "iam:AddRoleToInstanceProfile",
-*               "iam:ListRoles",
-*               "iam:ListRolePolicies",
-*               "iam:ListEntitiesForPolicy",
-*               "iam:GetPolicy",
-*               "iam:GetRole",
-*               "iam:GetInstanceProfile",
-*               "iam:GetPolicyVersion",
-*               "iam:AttachRolePolicy",
-*               "iam:CreatePolicy",
-*               "iam:PassRole",
-*               "iam:DetachRolePolicy",
-*               "iam:ListPolicyVersions",
-*               "iam:UpdateAssumeRolePolicy",
-*               "iam:DeleteRole",
-*               "iam:DeletePolicyVersion",
-*               "iam:CreatePolicyVersion",
-*               "iam:ListInstanceProfilesForRole",
-*               "iam:ListAttachedRolePolicies",
-*               "iam:RemoveRoleFromInstanceProfile" 
+* "iam:CreateRole"
+* "iam:PutRolePolicy"
+* "iam:CreateInstanceProfile"
+* "iam:AddRoleToInstanceProfile",
+* "iam:ListRoles",
+* "iam:ListRolePolicies",
+* "iam:ListEntitiesForPolicy",
+* "iam:GetPolicy",
+* "iam:GetRole",
+* "iam:GetInstanceProfile",
+* "iam:GetPolicyVersion",
+* "iam:AttachRolePolicy",
+* "iam:CreatePolicy",
+* "iam:PassRole",
+* "iam:DetachRolePolicy",
+* "iam:ListPolicyVersions",
+* "iam:UpdateAssumeRolePolicy",
+* "iam:DeleteRole",
+* "iam:DeletePolicyVersion",
+* "iam:CreatePolicyVersion",
+* "iam:ListInstanceProfilesForRole",
+* "iam:ListAttachedRolePolicies",
+* "iam:RemoveRoleFromInstanceProfile" 
 
 
 ## Create a user, with access to the console and command line and add to the developer group ## 
