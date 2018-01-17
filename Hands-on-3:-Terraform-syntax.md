@@ -131,9 +131,15 @@ resource "aws_iam_role" "test_role" {
 }
 EOF
 }
+
+resource "aws_iam_instance_profile" "test_profile" {
+  name  = "${aws_iam_role.role.name}"
+  role =  "${aws_iam_role.role.name}"
+}
 ```
 
-We create a role called "test_role" with an inline policy.
+We create a role called "test_role" with an inline policy. we also created and attached an instance profile for this role so it may be assumed by EC2 instances. notice we use the same value for both properties when defining the instance profile. Although we can create a unique name for the profile this will interfere with AWS inner workings, namely instance profile name resolutions on EMR.
+Simply, EMR will not know what is the instance profile to attach to cluster instances if it's different from the role name. 
 
 we can import a module using the following syntax:
 
