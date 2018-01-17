@@ -46,6 +46,7 @@ See the video tutorial from Amazon themselves to understand and walk you through
 - i.e. a robot or a human, who already have some permissions, can maybe also assume a role, which will temporarily grant them other permissions
 - concretely: a role can be attached to instances or services to grant these robots permissions to specific atomic small things that they need 'today' or what they need 'right now' for a given task 
 - usually people use roles to fine-tune-control atomic access between certain services they are running or do a kind of HBAC (host-based-access-control)
+- You can only have one role at a time
 
 ## Why is it so complicated?
 
@@ -53,7 +54,9 @@ See the video tutorial from Amazon themselves to understand and walk you through
 - Because permissions need to be added differently for humans versus robots
 - Because aws wants to support matrix-based authentication as well as host-based-access-control for both humans and robots
 
-A permission, can live assigned to a user via a policy, assigned to a group via a policy, inherited by virtue of being on an instance that already has a role, inherited through a service which has that role, or assumed by a user through assuming a role (if they are allowed to do that by an "AssumeRole" and "PassRole" permission...).
+A permission, can live assigned to a user via a policy, assigned to a group via a policy, inherited by virtue of being on an instance that already has a role, inherited through using a service which has that role, or assumed by a user through assuming a role (if they are allowed to do that by an "AssumeRole" and "PassRole" permission...).
+
+ 
 
 Yeah, it's pretty messy!
 
