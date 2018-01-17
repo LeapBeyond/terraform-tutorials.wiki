@@ -43,4 +43,8 @@ Terraform is not a configuration management tool.
 
 [![iam](https://img.youtube.com/vi/e2oIA2KGpTw/0.jpg)](https://www.youtube.com/watch?v=e2oIA2KGpTw)
 
+## Related posts and online course introductions
+
+* Udemy course: https://www.udemy.com/learn-devops-infrastructure-automation-with-terraform/
+
 # NEXT: [Installing local environment](https://github.com/LeapBeyond/terraform-tutorials/wiki/Hands-on-1:-Installing-local-environment)
