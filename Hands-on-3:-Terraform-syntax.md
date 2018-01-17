@@ -109,9 +109,35 @@ Assume we have the following directory structure:
 │       └── main.tf
 ```
 
-we can import a module using the following syntax:
+the contents of `my_module/main.tf` is the following:
 
 ```
+resource "aws_iam_role" "test_role" {
+  name = "test_role"
+
+  assume_role_policy = <<EOF
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Action": "sts:AssumeRole",
+      "Principal": {
+        "Service": "ec2.amazonaws.com"
+      },
+      "Effect": "Allow",
+      "Sid": ""
+    }
+  ]
+}
+EOF
+}
+```
+
+We create a role called "test_role" with an inline policy.
+
+we can import a module using the following syntax:
+
+```hcl
 module "my_module" {
   source = "./my_module"
 }
@@ -119,13 +145,12 @@ module "my_module" {
 
 you can override variables when importing modules: 
 
-```
+```hcl
 module "my_module" {
   source = "./my_module"
   my_var = ["my_first_var_value", "my_second_var_value"]
 }
 ```
-
 
 ## How to create multiple copies of a thing
 
@@ -140,6 +165,47 @@ This next and more complex Terraform example includes everything that we have ta
 * it creates resources that exhibit a dependency
 * it creates multiple resources dereferencing certain variables
 
+```
+provider "aws" {
+  region = "us-west-2"
+}
+
+variable "my_instance_type" {
+  type = "string"
+  default = "t2.micro"
+}
+
+data "aws_ami" "ubuntu" {
+  most_recent = true
+
+  filter {
+    name   = "name"
+    values = ["ubuntu/images/hvm-ssd/ubuntu-trusty-14.04-amd64-server-*"]
+  }
+
+  filter {
+    name   = "virtualization-type"
+    values = ["hvm"]
+  }
+
+  owners = ["099720109477"] # Canonical
+}
+
+
+module "my_module" {
+  source = "./my_module"
+}
+
+
+resource "aws_instance" "web" {
+  ami           = "${data.aws_ami.ubuntu.id}"
+  instance_type = "${var.my_instance_type}"
+
+  tags {
+    Name = "HelloWorld"
+  }
+}
+```
 ## Write your own file and validate
 
 Now try writing your own file locally where you have a terraform installation, in-keeping with the Terraform syntax. Try and make something that uses some of the above examples including : one resource and one variable.
