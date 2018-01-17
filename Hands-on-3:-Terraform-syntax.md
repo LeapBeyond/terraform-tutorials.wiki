@@ -111,6 +111,20 @@ Assume we have the following directory structure:
 
 we can import a module using the following syntax:
 
+```
+module "my_module" {
+  source = "./my_module"
+}
+```
+
+you can override variables when importing modules: 
+
+```
+module "my_module" {
+  source = "./my_module"
+  my_var = ["my_first_var_value", "my_second_var_value"]
+}
+```
 
 
 ## How to create multiple copies of a thing
