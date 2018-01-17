@@ -16,10 +16,36 @@
 
 ## Simplest terraform file example
 
-| Specific | Generic |
-|---|---|
-| ```tytudtasdy
-asasasas```  |   |
+```# Express the desire for an instance of the latest Ubuntu 14.04 on an
+# t2.micro node with an AWS Tag naming it "HelloWorld"
+provider "aws" {
+  region = "us-west-2"
+}
+
+resource "aws_instance" "web" {
+  ami           = "ami-332422"
+  instance_type = "t2.micro"
+
+  tags {
+    Name = "HelloWorld"
+  }
+}
+
+# Express the desire for a resource of something
+# on some random provider
+provider "someprovidername" {
+  property = "value"
+}
+
+resource "resource_type" "resource_name" {
+  ami           = "ami-332422"
+  property = "value"
+
+  property_map {
+    property = "value"
+  }
+}
+```
 
 -name, tags, etc.
 
