@@ -68,6 +68,7 @@ variable "myami" {
   default = "ami-332422"
 }
 ```
+
 Variables have similar structure to resources: 
 
 ```
@@ -91,6 +92,19 @@ resource "aws_instance" "web" {
 }
 ```
 In order to tell Terraform we trying to interpolate instead of using the literal values we must enclose our variables in `${}`.
+
+as the Terraform definition go bigger we would like to separate them to different files. 
+Similar to python, every `.tf` file can be imported as a module, you don't have to do anything to tell Terraform a specific file is a module. 
+
+Assume we have the following directory structure:
+
+```
+├── my_tf
+│   ├── main.tf
+│   └── my_module
+│       └── main.tf
+```
+
 
 
 ## How to create multiple copies of a thing
