@@ -81,7 +81,7 @@ If you already have root administrator access, and if you're using a simple sand
 * "AmazonS3FullAccess"
 * "AmazonEC2FullAccess"
 * "IAMUserChangePassword" policy
-5) Now, our new group will also need to be able to create Roles, that is quite different, either we need a user with the "AdministratorAccess" policy, or we need to create a custom grouping of some of the policies. We can do that with Terraform itself acutally, but let's do it with the console first. Create a new group policy, with some abilities to connect parts of your infrastructure together with roles : 
+5) Now, our new group will also need to be able to create Roles, that is quite different, either we need a user with the "AdministratorAccess" policy, or we need to create a custom grouping of some of the permissions into a new policy. We can do that with Terraform itself acutally, but let's do it with the console first. Create a new group policy, with some abilities to connect parts of your infrastructure together with roles : 
 * "iam:CreateRole"
 * "iam:PutRolePolicy"
 * "iam:CreateInstanceProfile"
