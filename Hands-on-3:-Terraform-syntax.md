@@ -206,7 +206,7 @@ module "my_module" {
 resource "aws_instance" "web" {
   ami           = "${data.aws_ami.ubuntu.id}"
   instance_type = "${var.my_instance_type}"
-  instance_profile          =  ${"my_module.test_role_instance_profile.name"}
+  instance_profile          =  "${my_module.test_role_instance_profile.name}"
   tags {
     Name = "HelloWorld"
   }
