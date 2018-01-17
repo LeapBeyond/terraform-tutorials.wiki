@@ -43,6 +43,27 @@ If you already have root administrator access, and if you're using a simple sand
 * "iam:PutRolePolicy"
 * "iam:CreateInstanceProfile"
 * "iam:CreateInstanceProfile"
+       
+*               "iam:AddRoleToInstanceProfile",
+*               "iam:ListRoles",
+*               "iam:ListRolePolicies",
+*               "iam:ListEntitiesForPolicy",
+*               "iam:GetPolicy",
+*               "iam:GetRole",
+*               "iam:GetInstanceProfile",
+*               "iam:GetPolicyVersion",
+*               "iam:AttachRolePolicy",
+*               "iam:CreatePolicy",
+*               "iam:PassRole",
+*               "iam:DetachRolePolicy",
+*               "iam:ListPolicyVersions",
+*               "iam:UpdateAssumeRolePolicy",
+*               "iam:DeleteRole",
+*               "iam:DeletePolicyVersion",
+*               "iam:CreatePolicyVersion",
+*               "iam:ListInstanceProfilesForRole",
+*               "iam:ListAttachedRolePolicies",
+*               "iam:RemoveRoleFromInstanceProfile"
 Tick the box next to the policy and click the "Next Step" button. 
 5) On the review page check the name and policy is as shown below and click "Create Group" if it matches. 
 
