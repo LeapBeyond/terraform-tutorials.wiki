@@ -57,6 +57,40 @@ resource "resource_type" "resource_name" {
 
 ## Variables, references, modules
 
+Like many other languages HCL lets you define [variables](https://www.terraform.io/docs/configuration/variables.html).
+The variable values can be assigned by passing them to the CLI commands or by creating variable files. 
+
+Extracting the AMI as a paramter is probably a good idea so lets do that:
+
+```
+variable "myami" {
+  type = "string"
+  default = "ami-332422"
+}
+```
+Variables have similar structure to resources: 
+
+```
+variable "variable_name" {
+  type = "variable_type"
+# Optional default:
+  default = "variable_default_value"
+}
+```
+
+we can use interpolation in order to reference our variable in our code: 
+
+```
+resource "aws_instance" "web" {
+  ami           = "${var.ami}"
+  instance_type = "t2.micro"
+
+  tags {
+    Name = "HelloWorld"
+  }
+}
+```
+In order to tell Terraform we trying to interpolate instead of using the literal values we must enclose our variables in `${}`.
 
 
 ## How to create multiple copies of a thing
