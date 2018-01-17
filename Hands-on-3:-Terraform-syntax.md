@@ -158,6 +158,20 @@ module "my_module" {
 }
 ```
 
+## Terraform files from other perspectives
+
+Notice above how we combine files, different variables, modules etc., posibly in a complex hierarchy, growing deeper over time. It's a bit confusing, because the module handling of Terraform is quite different to, say, how 'modules' work in C++ or python or Java for example. If you're used to something like that I find it useful to think of a Terraform file as:
+
+* C++/Java perspective: Each file is like a **singleton** class, with all **immutable** and **private** members, except for a few things explicitly declared mutable (terraform 'variables'), and a few things explicitly declared public (terraform 'outputs')
+* Python: well, nothing's really constant in python, but I think it's like having a module with singletons, all having hidden private members drawn direct from a fixed json/yaml file (no caching) on getattr, and some of them are then modified by inputs, like the python configuration module, but set is forbidden. 
+* i.e. the resources declared in a file by name are not changed by anything else usually or used by anything else usually, except if steering is needed through variables and information is needed through outputs.
+
+Remember:
+- Variables are not determined (dereferenced) until just before making the infrastructure.
+- We don't re-use or borrow code pieces from modules, we only use it to organize the infrastructure definition
+- If you need to know something from a piece of infrastructure, for use elsewhere, like the public/private IPs, it needs to be explicitly outputted from the relevant module
+- keep it simple please... otherwise nobody will be able to work out what's really going to happen...
+
 ## How to create multiple copies of a thing
 
 Loops are not currently a supported feature of Terraform. Terraform is declarative "I want this in the end" rather than imperative "do things this way to get somewhere". Although it is possible to write wrappers which will create Terraform scripts, there are other ways to create multiples of things.
