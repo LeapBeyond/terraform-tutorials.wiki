@@ -51,6 +51,43 @@ Things you can learn now:
 * for example git bash with pycharm, or Eclipse with in-built git integration. 
 * If you don't have a favorite, then probably you need to do some more before you can go further with this tutorial, find a colleague or friend to help you out with git and IDEs.
 
-Done!
+## Configuration and Test Run
+
+To connect to aws, you will need your ID and secret key. We will get back to that in the next tutorial. However, oce you have those you need a way to pass them to docker, let's do that without needing to type it in plain text! in fact let's use the standard aws way of doing that, by mounting a file in docker.
+
+```sh
+> cd $HOME
+> mkdir .aws
+```
+
+Now configure awscli via docker:
+
+```sh
+> docker run -it --rm -v $HOME/.aws:/root/.aws mesosphere/aws-cli:latest configure
+AWS Access Key [NONE]:
+...
+```
+
+Now your credentials are stored and you can run the cli via docker with:
+```sh
+> docker run -it --rm -v $HOME/.aws:/root/.aws mesosphere/aws-cli:latest ...something...
+```
+
+We can do the same sort of thing for terraform, now. We haven't really learnt too much about terraform yet, but let's anyway do some magic now, and then we'll use it later. To understand more about what you are doing you could read: https://www.terraform.io/intro/getting-started/variables.html
+
+Make a file called aws_creds.tfvars in the same folder ($HOME/.aws), and add your credentials something like:
+
+```sh
+aws_access_key = "thelongaccesskey_uniqueID"
+aws_secret_key = "thathexadecimalnumberstringkey"
+```
+
+Now when you write terraform code, you'll need to remember the names of these variables, declare these as variables, and also pass them when planning and building.
+
+```sh
+> docker run -it --rm -v $HOME/.aws:/root/.aws hashicorp/terraform:latest --tfvars=/root/.aws/aws_creds.tfvars ...something...
+```
+
+Remember this then :)
 
 # NEXT: [Setting up an aws account](https://github.com/LeapBeyond/terraform-tutorials/wiki/Hands-on-2:-Setting-up-aws-account)
