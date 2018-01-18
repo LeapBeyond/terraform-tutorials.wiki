@@ -26,7 +26,7 @@ i.e. if you know nothing about distributed computing, do not and do not intend t
 
 ## Construction of this tutorial
 
-We gather together many different pieces of tutorial from elsewhere where full attribution goes to their original authors by linking directly to the sources, i.e. youtube videos, or pages from other places.
+We gather together many different pieces of tutorial from elsewhere where full attribution goes to their original authors by linking directly to the sources, i.e. youtube videos, or pages from other places. The most important sources being the Terraform documentation provided by Hashicorp (https://www.terraform.io/), and the AWS documentation provided by Amazon (https://aws.amazon.com/). We build this tutorial based on our experience and our usage of this software.
 
 # Tutorial steps:
 
@@ -34,3 +34,9 @@ Look at the "Sidebar" on the right! --->
 (No, your other right)
 
 Or start with the first page: [Getting to know AWS](https://github.com/LeapBeyond/terraform-tutorials/wiki/Intro-1:-Getting-to-know-aws)
+
+# License
+
+Leap Beyond accepts no liability for losses or costs of any kind as the result of following this tutorial correctly or incorrectly. This tutorial is presented As Is, under the Creative Commons 4.0 Attribution license.
+
+<a rel="license" href="http://creativecommons.org/licenses/by/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by/4.0/88x31.png" /></a><br />This work is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International License</a>.
