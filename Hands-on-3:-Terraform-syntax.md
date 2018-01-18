@@ -282,7 +282,7 @@ Then you could make terraform actually do things with:
 
 ```sh
 # Initialize terraform in the project directory
-> docker run -it --rm -v $HOME/.aws:/root/.aws hashicorp/terraform:latest init
+> docker run -it --rm -v $(pwd):/app/ -w /app/ hashicorp/terraform:light init
 # validate your files in the app subdirectory
 > docker run -i -t -v $(pwd):/app/ -w /app/ hashicorp/terraform:light validate /app
 # plan the changes needed, requiring your secret key ...
