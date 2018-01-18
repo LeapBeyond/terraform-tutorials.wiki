@@ -191,9 +191,18 @@ This next and more complex Terraform example includes everything that we have ta
 * it reads an existing resource from AWS and uses it's properties 
 * it allows other modules to later get access to the public IP of the machine created here
 ```hcl
+variable "aws_access_key" {
+}
+
+variable "aws_secret_key" {
+}
+
 provider "aws" {
   region = "us-west-2"
+  access_key = "${var.aws_access_key}"
+  secret_key = "${var.aws_secret_key}"
 }
+
 
 variable "my_instance_type" {
   type = "string"
@@ -236,6 +245,8 @@ output "ip" {
   value = "${aws_instance.web.public_ip}"
 }
 ```
+Notice that bit at the top where we make variables for the secret key? Remember that we set up that in the environment config in the [earlier part of the tutorial](https://github.com/LeapBeyond/terraform-tutorials/wiki/Hands-on-1:-Installing-local-environment#configuration-and-test-run), this is where you needed to remember that ... 
+
 ## Write your own file and validate
 
 Now try writing your own file locally where you have a terraform installation, in-keeping with the Terraform syntax. Try and make something that uses some of the above examples including : one resource and one variable.
@@ -249,7 +260,8 @@ Once you have a .tf file which passes these checks, fantastic. You are ready for
 
 **Validating using terraform on docker**
 
-In order for the docker container to be able to read the files you are working on in your current directory we have to tell docker to mount a current directory as a volume. 
+
+In order for the docker container to be able to read the files you are working on in your current directory we have to tell docker to mount a current directory as a volume, and in order to use the keys you configured we need to mount that too. 
 ```
 docker run -i -t -v $(pwd):/app/ -w /app/ hashicorp/terraform:light validate /app
 ``` 
@@ -262,4 +274,20 @@ where `/app` is the working directory *inside* the docker container.
 - Terraform syntax interpolation: https://www.terraform.io/docs/configuration/interpolation.html
 - more on looping and some similar tutorials: https://blog.gruntwork.io/terraform-tips-tricks-loops-if-statements-and-gotchas-f739bbae55f9 
 
+## If I wanted to build something via docker?
+
+Well, then you would need firstly to remember that we set up that in the environment config in the [earlier part of the tutorial](https://github.com/LeapBeyond/terraform-tutorials/wiki/Hands-on-1:-Installing-local-environment#configuration-and-test-run), this is where you needed to remember that ... 
+
+Then you could make terraform actually do things with:
+
+```sh
+# Initialize terraform in the project directory
+> docker run -it --rm -v $HOME/.aws:/root/.aws hashicorp/terraform:latest init
+# validate your files in the app subdirectory
+> docker run -i -t -v $(pwd):/app/ -w /app/ hashicorp/terraform:light validate /app
+# plan the changes needed, requiring your secret key ...
+> docker run -i -t -v $(pwd):/app/ -w /app/ -v $HOME/.aws:/app/.aws hashicorp/terraform:light plan /app --tfvars=/app/.aws/aws_creds.tfvars
+# Then apply!
+> docker run -i -t -v $(pwd):/app/ -w /app/ -v $HOME/.aws:/app/.aws hashicorp/terraform:light apply /app --tfvars=/app/.aws/aws_creds.tfvars
+```
 # NEXT: **Lesson 1:** [sg, instance, role](https://github.com/LeapBeyond/terraform-tutorials/wiki/Lesson-1:-Security-Group,-Instance-and-Role)
