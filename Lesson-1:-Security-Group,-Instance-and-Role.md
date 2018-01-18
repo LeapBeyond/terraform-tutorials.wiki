@@ -134,5 +134,13 @@ output "ip" {
 }
 
 ```
+To summarize:
+We started by creating a security group with a ingress and egress rules that are open to the world, in production, you should refrain from doing that for security reason. In production only allow ingress and egress to and from places you trust.
+
+We later created a role with an inline policy and an instance profile. The instance profile allows aws ec2 service to find that role and we made sure the role can be assumed by an ec2 instance with the inline policy.
+Once we had the IAM resources we need we used the subnet `data` resource in order to get a list of available subnets. 
+Since this tutorial assumes we are using the default subnet with the default vpc we can told Terraform to use the first (and only) subnet in the resulting list.
+
+We also used the `data` resource for finding the latest Ubuntu AMI and finally we used all of the resources we created to define our ec2 instance. 
 
 # NEXT: **Lesson 2:** [an S3 bucket, ACL](https://github.com/LeapBeyond/terraform-tutorials/wiki/Lesson-2:-S3-Bucket-and-ACL)
