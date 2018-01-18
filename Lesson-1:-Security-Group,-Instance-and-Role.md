@@ -34,6 +34,104 @@ Now, you could repeat this process for each new machine, and juggle around the c
 
 In Terraform, creating a security group, a Role, and an instance, for an existing VPC would be done with a file like this:
 
+```hcl
+#provider
+provider "aws" {
+  region = "eu-west-1"
+}
 
+# variables
+
+variable "myamiid" {
+  type = "string"
+  default = "ami-332422"
+}
+
+variable "myvpcid" {
+  type = "string"
+  default = "vpc-1701"
+}
+
+#find info, I want to place into the first and only default subnet
+
+data "aws_subnet_ids" "private" {
+  vpc_id = "${var.myvpcid}"
+}
+
+# make security group
+
+resource "aws_security_group" "allow_all" {
+  name        = "allow_all"
+  description = "Allow all traffic"
+  vpc_id      = "${var.myvpcid}"
+
+  ingress {
+    from_port   = 0
+    to_port     = 0
+    protocol    = "-1"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+
+  egress {
+    from_port       = 0
+    to_port         = 0
+    protocol        = "-1"
+    cidr_blocks     = ["0.0.0.0/0"]
+  }
+}
+
+# make policy inside a role directly
+
+resource "aws_iam_role" "test_role" {
+  name = "test_role"
+
+  assume_role_policy = <<EOF
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Action": "sts:AssumeRole",
+      "Principal": {
+        "Service": "ec2.amazonaws.com"
+      },
+      "Effect": "Allow",
+      "Sid": ""
+    },
+    {
+      "Action": "s3:*",
+      "Principal": {
+        "Service": "ec2.amazonaws.com"
+      },
+      "Effect": "Allow",
+      "Sid": ""
+    }
+  ]
+}
+EOF
+}
+
+resource "aws_iam_instance_profile" "s3_profile" {
+  name  = "${aws_iam_role.role.name}"
+  role =  "${aws_iam_role.role.name}"
+}
+
+
+# make instance
+
+resource "aws_instance" "talktos3" {
+  ami           = "${var.ami}"
+  instance_type = "t2.micro"
+  subnet_id     = "${element(data.aws_subnet_ids.private.ids, 0)}"
+}
+
+# attach policy
+
+# outputs
+
+output "ip" {
+  value = "${aws_instance.talktos3.public_ip}"
+}
+
+```
 
 # NEXT: **Lesson 2:** [an S3 bucket, ACL](https://github.com/LeapBeyond/terraform-tutorials/wiki/Lesson-2:-S3-Bucket-and-ACL)
