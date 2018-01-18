@@ -41,7 +41,7 @@ It defines a provider, where this will be or is, and then a resource with some p
 
 ```hcl
 # Express the desire for a resource of something
-# on some random provider
+# on some arbitrary provider
 provider "someprovidername" {
   property = "value"
 }
@@ -95,9 +95,9 @@ resource "aws_instance" "web" {
   }
 }
 ```
-In order to tell Terraform we trying to interpolate instead of using the literal values we must enclose our variables in `${}`.
+In order to tell Terraform we are trying to interpolate instead of using the literal values we must enclose our variables in `${}`.
 
-as the Terraform definition go bigger we would like to separate them to different files. 
+as Terraform definitions grow it's useful to separate them to different files. 
 Similar to python, every `.tf` file can be imported as a module, you don't have to do anything to tell Terraform a specific file is a module. 
 
 Assume we have the following directory structure:
@@ -109,7 +109,7 @@ Assume we have the following directory structure:
 │       └── main.tf
 ```
 
-the contents of `my_module/main.tf` is the following:
+and the contents of `my_module/main.tf` is the following:
 
 ```hcl
 resource "aws_iam_role" "test_role" {
@@ -142,10 +142,10 @@ output "test_profile" {
 }
 ```
 
-We create a role called "test_role" with an inline policy. we also created and attached an instance profile for this role so it may be assumed by EC2 instances. notice we use the same value for both properties when defining the instance profile. Although we can create a unique name for the profile this will interfere with AWS inner workings, namely instance profile name resolutions on EMR.
-Simply, EMR will not know what is the instance profile to attach to cluster instances if it's different from the role name. 
+We create a role called "test_role" with an inline policy. we also created and attached an instance profile for this role so it may be assumed by EC2 instances. notice we use the same value for both properties when defining the instance profile. Although we can create a unique name for the profile this will interfere with AWS inner workings, namely instance profile name resolutions across AWS services.
+Simply, EMR and other AWS services will not know what is the instance profile to attach to cluster instances if it's different from the role name. 
 
-we can import a module using the following syntax:
+finally, we can import a module using the following syntax:
 
 ```hcl
 module "my_module" {
@@ -153,18 +153,18 @@ module "my_module" {
 }
 ```
 
-you can override variables when importing modules: 
+and we can even override variables when importing modules: 
 
 ```hcl
-module "my_module" {
-  source = "./my_module"
+module "some_module" {
+  source = "./some_module"
   my_var = ["my_first_var_value", "my_second_var_value"]
 }
 ```
 
 ## Terraform files from other perspectives
 
-Notice above how we combine files, different variables, modules etc., posibly in a complex hierarchy, growing deeper over time. It's a bit confusing, because the module handling of Terraform is quite different to, say, how 'modules' work in C++ or python or Java for example. If you're used to something like that I find it useful to think of a Terraform file as:
+Notice above how we combine files, different variables, modules etc., possibly in a complex hierarchy, growing deeper over time. It's a bit confusing, because the module handling of Terraform is quite different to, say, how 'modules' work in C++ or python or Java for example. If you're used to something like that I find it useful to think of a Terraform file as:
 
 * C++/Java perspective: Each file is like a **singleton** class, with all **immutable** and **private** members, except for a few things explicitly declared mutable (terraform 'variables'), and a few things explicitly declared public (terraform 'outputs')
 * Python: well, nothing's really constant in python, but I think it's like having a module with singletons, all having hidden private members drawn direct from a fixed json/yaml file (no caching) on getattr, and some of them are then modified by inputs, like the python configuration module, but set is forbidden. 
@@ -172,11 +172,12 @@ Notice above how we combine files, different variables, modules etc., posibly in
 
 Remember:
 - Variables are not determined (dereferenced) until just before making the infrastructure.
-- We don't re-use or borrow code pieces from modules, we only use it to organize the infrastructure definition
+- We don't re-use or borrow code pieces from modules, while we can reference outputs from modules we only use it to organize the infrastructure definitions. ###This is confusing, we might need to edit this further, we do reuse resources 
+defined in modules, I am not sure where we can "borrow" code pieces but anyway if we want to use existing resources we will use the `data` resource.
 - If you need to know something from a piece of infrastructure, for use elsewhere, like the public/private IPs, it needs to be explicitly outputted from the relevant module
-- keep it simple please... otherwise nobody will be able to work out what's really going to happen...
+- as always, KISS... otherwise nobody will be able to work out what's really going to happen.
 
-## How to create multiple copies of a thing
+## How to create multiple copies of a resource
 
 Loops are not currently a supported feature of Terraform. Terraform is declarative "I want this in the end" rather than imperative "do things this way to get somewhere". Although it is possible to write wrappers which will create Terraform scripts, there are other ways to create multiples of things.
 
