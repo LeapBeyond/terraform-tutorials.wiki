@@ -54,7 +54,7 @@ variable "myvpcid" {
 
 #find info, I want to place into the first and only default subnet
 
-data "aws_subnet_ids" "private" {
+data "aws_subnet_ids" "mysubnetid" {
   vpc_id = "${var.myvpcid}"
 }
 
@@ -116,15 +116,16 @@ resource "aws_iam_instance_profile" "s3_profile" {
 }
 
 
-# make instance
+# make instance attached to this policy, in this group
 
 resource "aws_instance" "talktos3" {
   ami           = "${var.ami}"
   instance_type = "t2.micro"
-  subnet_id     = "${element(data.aws_subnet_ids.private.ids, 0)}"
+  subnet_id     = "${element(data.aws_subnet_ids.mysubnetid.ids, 0)}"
+  vpc_security_group_ids     = ["${aws_security_group.allow_all.id}"]
+  iam_instance_profile = "${aws_iam_instance_profile.s3_profile.name}"
+  associate_public_ip_address = true
 }
-
-# attach policy
 
 # outputs
 
