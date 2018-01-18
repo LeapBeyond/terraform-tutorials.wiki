@@ -13,6 +13,25 @@
 
 # Lesson 2: Outside Terraform
 
+We can use the aws console, with iam and s3 to create a bucket, policy, and derived roles specific to that bucket. The role that we create can then be applied temporarily or persistently to a user or a robot/instance then able to work with the data in that bucket.
+
+Let's look at some other related tutorials which tell us how to go about something like this:
+* [DataBricks Tutorial](https://docs.databricks.com/user-guide/cloud-configurations/aws/iam-roles.html) that guides you through a very similar use-case where a bucket is created for use by Databricks (spark) on aws.
+* [Brandon Rich / LinkedIn tutorial](https://www.linkedin.com/learning/amazon-web-services-storage-and-data-management/s3-bucket-creation) were Brandon talks us through s3 bucket creation in the console
+* [AWS tutorial](https://aws.amazon.com/blogs/security/how-to-restrict-amazon-s3-bucket-access-to-a-specific-iam-role/) on how to restrict amazon s3 bucket access to a specific iam role
+
+By creating an S3 bucket, and a role specific to that bucket, we can ensure that a person or robot with that role can access, but nobody else, unless we also grant those permissions elsewhere. This can take several minutes and much testing on aws console, due to the intricacies of s3 buckets and ACLs. Doing this once seems OK, but doing this many times for different buckets would be incredibly frustrating. We need IaC!
+
 # Lesson 2: Inside Terraform
+
+Here is a Terraform file which will create a policy, bucket, and role, all linked together. The policy and role will only grant access to that one bucket.
+
+## Exercise a:
+
+Validate and plan the infrastructure above.
+
+## Exercise b:
+
+Add another bucket (B) and another role (B). Make it so that role B grants permission for both buckets. 
 
 # NEXT: Nothing yet!
