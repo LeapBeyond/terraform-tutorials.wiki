@@ -222,6 +222,7 @@ module "my_module" {
 
 
 resource "aws_instance" "web" {
+  count         = 2
   ami           = "${data.aws_ami.ubuntu.id}"
   instance_type = "${var.my_instance_type}"
   instance_profile          =  "${my_module.test_role_instance_profile.name}"
