@@ -111,15 +111,15 @@ EOF
 }
 
 resource "aws_iam_instance_profile" "s3_profile" {
-  name  = "${aws_iam_role.role.name}"
-  role =  "${aws_iam_role.role.name}"
+  name  = "${aws_iam_role.test_role.name}"
+  role =  "${aws_iam_role.test_role.name}"
 }
 
 
 # make instance attached to this policy, in this group
 
 resource "aws_instance" "talktos3" {
-  ami           = "${var.ami}"
+  ami           = "${var.myamiid}"
   instance_type = "t2.micro"
   subnet_id     = "${element(data.aws_subnet_ids.mysubnetid.ids, 0)}"
   vpc_security_group_ids     = ["${aws_security_group.allow_all.id}"]
