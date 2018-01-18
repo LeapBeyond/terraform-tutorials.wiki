@@ -263,7 +263,7 @@ Once you have a .tf file which passes these checks, fantastic. You are ready for
 
 In order for the docker container to be able to read the files you are working on in your current directory we have to tell docker to mount a current directory as a volume, and in order to use the keys you configured we need to mount that too. 
 ```
-docker run -i -t -v $(pwd):/app/ -w /app/ hashicorp/terraform:light validate /app
+docker run -it --rm -v $(pwd):/app/ -w /app/ hashicorp/terraform:light validate /app
 ``` 
 where `/app` is the working directory *inside* the docker container.
 
@@ -284,10 +284,12 @@ Then you could make terraform actually do things with:
 # Initialize terraform in the project directory
 > docker run -it --rm -v $(pwd):/app/ -w /app/ hashicorp/terraform:light init
 # validate your files in the app subdirectory
-> docker run -i -t -v $(pwd):/app/ -w /app/ hashicorp/terraform:light validate /app
+> docker run -it --rm -v $(pwd):/app/ -w /app/ hashicorp/terraform:light validate /app
 # plan the changes needed, requiring your secret key ...
-> docker run -i -t -v $(pwd):/app/ -w /app/ -v $HOME/.aws:/app/.aws hashicorp/terraform:light plan /app --tfvars=/app/.aws/aws_creds.tfvars
+> docker run -it --rm -v $(pwd):/app/ -w /app/ -v $HOME/.aws:/app/.aws hashicorp/terraform:light plan /app --tfvars=/app/.aws/aws_creds.tfvars
 # Then apply!
-> docker run -i -t -v $(pwd):/app/ -w /app/ -v $HOME/.aws:/app/.aws hashicorp/terraform:light apply /app --tfvars=/app/.aws/aws_creds.tfvars
+> docker run -it --rm -v $(pwd):/app/ -w /app/ -v $HOME/.aws:/app/.aws hashicorp/terraform:light apply /app --tfvars=/app/.aws/aws_creds.tfvars
 ```
+So, maybe better to script this, or put it in jenkins.. DevOps FTW!
+
 # NEXT: **Lesson 1:** [sg, instance, role](https://github.com/LeapBeyond/terraform-tutorials/wiki/Lesson-1:-Security-Group,-Instance-and-Role)
