@@ -14,6 +14,26 @@
 
 # Lesson 1: Outside Terraform
 
+We can create security groups, roles and instances with the aws console. It's pretty easy to do that. 
+
+[![security groups](https://img.youtube.com/vi/FKnerwuaH4I/0.jpg)](https://www.youtube.com/watch?v=FKnerwuaH4I)
+
+And then we can add an instance to that security group:
+
+[![instances](https://img.youtube.com/vi/LjFZrx4otFo/0.jpg)](https://www.youtube.com/watch?v=LjFZrx4otFo)
+
+And we won't stop there, now we can add a role to the instance so that people or applications on that instance have access to S3. Amazon describes this themselves using their own tutorial videos:
+
+[![roles](https://img.youtube.com/vi/C4AyfV3Z3xs/0.jpg)](https://www.youtube.com/watch?v=C4AyfV3Z3xs)
+
+[![roles](https://img.youtube.com/vi/2eAjaNo476o/0.jpg)](https://www.youtube.com/watch?v=2eAjaNo476o)
+
+Now, you could repeat this process for each new machine, and juggle around the configuration of security groups in your head, on pieces of paper, on diagrams, and in internal communications. However this just isn't scalable to large infrastructures and does not permit roll-backs in case of mistakes. It commits you to certain static infrastructure. To escape this, we need IaC.
+
 # Lesson 1: Inside Terraform
+
+In Terraform, creating a security group, a Role, and an instance, for an existing VPC would be done with a file like this:
+
+
 
 # NEXT: **Lesson 2:** [an S3 bucket, ACL](https://github.com/LeapBeyond/terraform-tutorials/wiki/Lesson-2:-S3-Bucket-and-ACL)
