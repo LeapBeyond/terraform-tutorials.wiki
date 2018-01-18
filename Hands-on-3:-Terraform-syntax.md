@@ -246,6 +246,13 @@ To check if your file can be understood by Terraform without checking against an
 
 Once you have a .tf file which passes these checks, fantastic. You are ready for the next section.
 
+
+**Validating using terraform on docker**
+
+In order for the docker container to be able to read the files you are working on in your current directory we have to tell docker to mount a current directory as a volume. 
+`docker run -i -t -v $(pwd):/app/ -w /app/ hashicorp/terraform:light validate /app` 
+where `/app` is the working directory *inside* the docker container.
+
 ## Complete syntax guide and possible resource types
 
 - More reading up on the syntax: https://www.terraform.io/docs/configuration/resources.html
