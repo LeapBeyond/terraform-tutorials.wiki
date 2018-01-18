@@ -37,6 +37,6 @@ Or start with the first page: [Getting to know AWS](https://github.com/LeapBeyon
 
 # License
 
-Leap Beyond accepts no liability for losses or costs of any kind as the result of following this tutorial correctly or incorrectly. This tutorial is presented As Is, under the Creative Commons 4.0 Attribution license.
+Leap Beyond accepts no liability for losses or costs of any kind as the result of following this tutorial correctly or incorrectly. Where we reference external works Copyright and ownership remain with original authors.
 
-<a rel="license" href="http://creativecommons.org/licenses/by/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by/4.0/88x31.png" /></a><br />This work is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International License</a>.
+<a rel="license" href="http://creativecommons.org/licenses/by/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by/4.0/88x31.png" /></a><br />Original material is presented As Is, licensed under a <a rel="license" href="http://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International License</a>.
