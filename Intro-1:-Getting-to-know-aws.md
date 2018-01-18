@@ -69,4 +69,8 @@ Watch this video to get an idea about S3:
 Watch this video to get an idea about IAM:
 [![iam](https://img.youtube.com/vi/ySl1gdH_7bY/0.jpg)](https://www.youtube.com/watch?v=ySl1gdH_7bY)
 
+And now watch this to get a good idea on how to use it effectively:
+[![iam](https://img.youtube.com/vi/OK7ARLytq-Q/0.jpg)](https://www.youtube.com/watch?v=OK7ARLytq-Q)
+
+
 # NEXT: [Getting to know IaC](https://github.com/LeapBeyond/terraform-tutorials/wiki/Intro-2:-Getting-to-know-IaC)
