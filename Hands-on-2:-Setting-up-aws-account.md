@@ -67,6 +67,9 @@ Yeah, it's pretty messy!
 
 # Creating a user, able to deploy to aws programmatically through their APIs
 
+Take a look at this simple introduction to IAM
+[![iam](https://img.youtube.com/vi/OK7ARLytq-Q/0.jpg)](https://www.youtube.com/watch?v=OK7ARLytq-Q)
+
 ## Create 1 new group and attach group policies
 
 In this tutorial we will create a user able to deploy things, create roles for instances, but not able to manage other users. If you're interested in doing that aswell, then you can see our more detailed tutorial on that here:
