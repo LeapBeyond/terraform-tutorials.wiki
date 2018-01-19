@@ -158,4 +158,8 @@ We use an inline policy above, which helps us directly create a role and a dedic
 
 Choose one of these three options to implement yourself, and get through to the 'validate' stage.
 
+## What did we learn?
+
+The nature of a security group, instance and role, within aws. How to create and destroy these with Terraform.
+
 # NEXT: **Lesson 2:** [an S3 bucket, ACL](https://github.com/LeapBeyond/terraform-tutorials/wiki/Lesson-2:-S3-Bucket-and-ACL)
