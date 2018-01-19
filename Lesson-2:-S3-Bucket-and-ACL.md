@@ -34,4 +34,8 @@ Copy the code above into a .tf file, validate and if possible plan the infrastru
 
 Add another bucket (B) and another role (B). Make it so that role (B) grants access permission for both buckets. Get at least to the 'validate' stage with this file.
 
+## What did we learn?
+
+The nature and interplay of an s3 bucket and ACLs within aws. How to create and destroy these with Terraform.
+
 # NEXT: Nothing yet!
