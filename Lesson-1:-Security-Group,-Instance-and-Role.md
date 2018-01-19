@@ -38,6 +38,8 @@ In Terraform, creating a security group, a Role, and an instance, for an existin
 #provider
 provider "aws" {
   region = "eu-west-1"
+  access_key = "${var.aws_access_key}"
+  secret_key = "${var.aws_secret_key}"
 }
 
 # variables
@@ -145,7 +147,7 @@ We also used the `data` resource for finding the latest Ubuntu AMI and finally w
 
 ## Exercise a (5 minutes):
 
-Create a .tf file based upon the code above, validate it and 'plan' it if possible with Terraform. If you are on a sandbox environment, try applying/destroying this infrastructure with Terraform.
+Create a .tf file based upon the code above, validate it and 'plan' it if possible with Terraform. If you are on a sandbox environment, try applying/destroying this infrastructure with Terraform. Note that you will have to find your VPC-id.
 
 ## Exercise b (10 minutes):
 
