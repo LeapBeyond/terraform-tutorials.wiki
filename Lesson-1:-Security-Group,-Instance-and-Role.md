@@ -143,4 +143,17 @@ Since this tutorial assumes we are using the default subnet with the default vpc
 
 We also used the `data` resource for finding the latest Ubuntu AMI and finally we used all of the resources we created to define our ec2 instance. 
 
+## Exercise a (5 minutes):
+
+Create a .tf file based upon the code above, validate it and 'plan' it if possible with Terraform. If you are on a sandbox environment, try applying/destroying this infrastructure with Terraform.
+
+## Exercise b (10 minutes):
+
+We use an inline policy above, which helps us directly create a role and a dedicated policy together. There are several other ways to construct this such as:
+- reading the policy from a separate json file
+- creating the policy in the console and referencing it here
+- creating the policy as a separate resource declaration
+
+Choose one of these three options to implement yourself, and get through to the 'validate' stage.
+
 # NEXT: **Lesson 2:** [an S3 bucket, ACL](https://github.com/LeapBeyond/terraform-tutorials/wiki/Lesson-2:-S3-Bucket-and-ACL)
