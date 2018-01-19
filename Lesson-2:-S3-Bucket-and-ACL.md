@@ -83,10 +83,6 @@ resource "aws_s3_bucket" "my_bucket" {
 POLICY
 }
 
-  tags {
-    Name        = "My bucket"
-    Environment = "Dev"
-  }
 }
 
 
