@@ -32,7 +32,7 @@ Copy the code above into a .tf file, validate and if possible plan the infrastru
 
 ## Exercise b (10 minutes):
 
-Add another bucket (B) and another role (B). Make it so that role (B) grants access permission for both buckets. Get at least to the 'validate' stage with this file.
+Add another bucket (B) and another role (B). Make it so that role (B) gets access permission for both buckets. Get at least to the 'validate' stage with this file.
 
 ## What did we learn?
 
