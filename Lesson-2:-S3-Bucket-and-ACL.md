@@ -26,12 +26,12 @@ By creating an S3 bucket, and a role specific to that bucket, we can ensure that
 
 Here is a Terraform file which will create a policy, bucket, and role, all linked together. The policy and role will only grant access to that one bucket.
 
-## Exercise a:
+## Exercise a (5 minutes):
 
-Validate and plan the infrastructure above.
+Copy the code above into a .tf file, validate and if possible plan the infrastructure above with Terraform. If you are in a sandbox account, try creating/destroying this infrastructure.
 
-## Exercise b:
+## Exercise b (10 minutes):
 
-Add another bucket (B) and another role (B). Make it so that role B grants permission for both buckets. 
+Add another bucket (B) and another role (B). Make it so that role (B) grants access permission for both buckets. Get at least to the 'validate' stage with this file.
 
 # NEXT: Nothing yet!
