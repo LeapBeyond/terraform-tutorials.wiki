@@ -26,6 +26,72 @@ By creating an S3 bucket, and a role specific to that bucket, we can ensure that
 
 Here is a Terraform file which will create a policy, bucket, and role, all linked together. The policy and role will only grant access to that one bucket.
 
+
+```hcl
+# provider
+provider "aws" {
+  region = "eu-west-1"
+}
+
+# add role for using s3 
+resource "aws_iam_role" "test_role" {
+  name = "test_role"
+
+  assume_role_policy = <<EOF
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Action": "s3:*",
+      "Principal": {
+        "Service": "ec2.amazonaws.com"
+      },
+      "Effect": "Allow",
+      "Sid": ""
+    }
+  ]
+}
+EOF
+}
+
+# Add s3 bucket with a policy referencing the role we created above
+resource "aws_s3_bucket" "my_bucket" {
+  bucket = "my-tf-test-bucket"
+ 
+  policy = <<POLICY
+{
+  "Id": "Policy1516358421104",
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "Stmt1516358420000",
+      "Action": [
+        "s3:PutObject",
+        "s3:GetObject",
+        "s3:ListBucket"
+      ],
+      "Effect": "Allow",
+      "Resource": "${aws_s3_bucket.my_bucket.name}",
+      "Principal": {
+        "AWS": [
+          "${aws_iam_role.my_role.name}"
+        ]
+      }
+    }
+  ]
+}
+POLICY
+}
+
+  tags {
+    Name        = "My bucket"
+    Environment = "Dev"
+  }
+}
+
+
+
+```
 ## Exercise a (5 minutes):
 
 Copy the code above into a .tf file, validate and if possible plan the infrastructure above with Terraform. If you are in a sandbox account, try creating/destroying this infrastructure.
