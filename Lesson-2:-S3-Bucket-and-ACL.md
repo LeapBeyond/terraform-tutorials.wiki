@@ -2,6 +2,7 @@
 
 * S3 is a very flexible and granular way to store large datasets for a long time. The S3 data storage integrates into almost all other services in aws including EC2, EMR. S3 is relatively cheap and considerably cheaper than the EBS equivalent in Amazon.
 * ACLs let us control which roles, groups and users, get access to a certain set of data on S3. It is so fine-grained that we can do some pretty complex things here.
+* ACLs allow for a modern HBAC (host-based-access-control) approach to data governance. Granting access to a given machine or cluster to a person then would grant them access to data and services implicitly, and removing them from the machine permissions is the only necessary step to remove someone's access rights.
 
 ## Why do you need to know about it?
 
