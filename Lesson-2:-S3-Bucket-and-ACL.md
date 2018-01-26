@@ -33,7 +33,9 @@ Here is a Terraform file which will create a policy, bucket, and role, all linke
 provider "aws" {
   region = "eu-west-1"
 }
-
+variable "bucket_name" {
+  description: "name of the bucket to create"
+}
 # add role for using s3 
 resource "aws_iam_role" "test_role" {
   name = "test_role"
@@ -57,7 +59,7 @@ EOF
 
 # Add s3 bucket with a policy referencing the role we created above
 resource "aws_s3_bucket" "my_bucket" {
-  bucket = "my-tf-test-bucket"
+  bucket = "${var.bucket_name}"
  
   policy = <<POLICY
 {
@@ -72,10 +74,11 @@ resource "aws_s3_bucket" "my_bucket" {
         "s3:ListBucket"
       ],
       "Effect": "Allow",
-      "Resource": "${aws_s3_bucket.my_bucket.name}",
+      "Resource": ["arn:aws:s3:::${var.bucket_name}",
+        "arn:aws:s3:::${var.bucket_name}/*"],
       "Principal": {
         "AWS": [
-          "${aws_iam_role.my_role.name}"
+          "${aws_iam_role.my_role.arn}"
         ]
       }
     }
